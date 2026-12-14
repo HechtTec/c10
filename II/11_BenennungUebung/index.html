@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nomenklatur-Trainer</title>
+<meta name="claude:search" content="Übungsseite zur organischen Chemie: Halbstrukturformeln und IUPAC-Nomenklatur von Alkanen und Alkenen. Fünf Übungssätze im Stil einer Klassenarbeit mit Strukturzeichnungen, automatischer Kontrolle, Lösungen und Spickzettel.">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#17233a;--mut:#5b6679;--line:#c9d1dc;--acc:#0b7a75;--accs:#e2f3f1;--ok:#1d7a3a;--oks:#e5f4e9;--mid:#8a5a00;--mids:#fdf1d8;--no:#b3261e;--nos:#fbe9e7}
+@media (prefers-color-scheme:dark){:root{--bg:#11161e;--card:#1a212c;--ink:#e6ebf2;--mut:#9aa6b8;--line:#35404f;--acc:#4cc3bc;--accs:#163534;--ok:#6fd08c;--oks:#17301f;--mid:#e8b450;--mids:#33290f;--no:#ff8a80;--nos:#3a1d1b}}
+:root[data-theme="light"]{--bg:#eef1f4;--card:#fff;--ink:#17233a;--mut:#5b6679;--line:#c9d1dc;--acc:#0b7a75;--accs:#e2f3f1;--ok:#1d7a3a;--oks:#e5f4e9;--mid:#8a5a00;--mids:#fdf1d8;--no:#b3261e;--nos:#fbe9e7}
+:root[data-theme="dark"]{--bg:#11161e;--card:#1a212c;--ink:#e6ebf2;--mut:#9aa6b8;--line:#35404f;--acc:#4cc3bc;--accs:#163534;--ok:#6fd08c;--oks:#17301f;--mid:#e8b450;--mids:#33290f;--no:#ff8a80;--nos:#3a1d1b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 14px 60px}
+h1{font-size:1.7rem;margin:0 0 2px}h2{font-size:1.15rem;margin:0 0 12px;display:flex;justify-content:space-between;gap:10px}h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 10px}.mut{color:var(--mut);font-size:.9rem}
+section,details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:14px}
+summary{cursor:pointer;font-weight:600}details li{margin-bottom:4px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:2px solid var(--ink)}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 13px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600}
+button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+input[type=text]{font:inherit;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+.item{border-top:1px solid var(--line);padding:14px 0 6px}.item:first-of-type{border-top:0;padding-top:4px}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.pre{font-size:.95rem;color:var(--mut);min-height:1.4em;margin-top:3px;overflow-wrap:anywhere}
+.fb{margin-top:8px;padding:8px 11px;border-radius:7px;display:none}
+.fb.ok,.fb.mid,.fb.no,.fb.sol{display:block}.fb.ok{background:var(--oks);color:var(--ok)}.fb.mid{background:var(--mids);color:var(--mid)}.fb.no{background:var(--nos);color:var(--no)}.fb.sol{background:var(--accs)}
+.fig{overflow-x:auto;padding:4px 0}
+svg text{fill:var(--ink);font:17px system-ui,-apple-system,sans-serif}svg line{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.ene{display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);gap:8px;align-items:center;margin-top:6px}
+.ene svg{grid-column:2;grid-row:1/3;width:110px;height:100px}
+.ene input:nth-of-type(1){grid-column:1;grid-row:1}.ene input:nth-of-type(2){grid-column:1;grid-row:2}.ene input:nth-of-type(3){grid-column:3;grid-row:1}.ene input:nth-of-type(4){grid-column:3;grid-row:2}
+
+
+@media (max-width:520px){.ene{grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);gap:6px}.ene svg{width:76px;height:69px}.ene input{padding:8px 6px;font-size:.85rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Nomenklatur-Trainer</h1>
+<p class="mut">Alkane und Alkene: Halbstrukturformeln und IUPAC-Nomenklatur</p>
+</header>
+<nav class="bar" id="bar" aria-label="Übungssatz wählen"></nav>
+
+<details>
+<summary>Spickzettel: Regeln und Eingabehilfe</summary>
+<h3 style="margin-top:12px">Benennen nach IUPAC</h3>
+<ol>
+<li>Längste C-Kette suchen (bei Alkenen die längste Kette mit der Doppelbindung). Sie muss nicht waagerecht gezeichnet sein.</li>
+<li>So nummerieren, dass die Doppelbindung, sonst die erste Verzweigung, eine möglichst kleine Zahl bekommt.</li>
+<li>Seitenketten mit Position nennen, alphabetisch ordnen (Ethyl vor Methyl), gleiche mit di, tri, tetra zusammenfassen.</li>
+<li>Stamm: meth, eth, prop, but, pent, hex, hept, oct, non, dec. Endung -an oder -en.</li>
+</ol>
+<h3>E oder Z?</h3>
+<p>An <em>jedem</em> C der Doppelbindung den ranghöheren Rest bestimmen (beim ersten Unterschied zählt die höhere Ordnungszahl), z. B. Isopropyl &gt; Propyl &gt; Ethyl &gt; Methyl &gt; H. Stehen die beiden ranghöheren Reste auf derselben Seite: <b>Z</b> (zusammen). Auf verschiedenen Seiten: <b>E</b> (entgegen).</p>
+<h3>So tippst du Formeln ein</h3>
+<p>Zahlen normal schreiben, Seitenketten in Klammern: <code>CH3-CH(CH3)-CH2-CH3</code>. Bei Alkenen trägst du die vier Reste an der Doppelbindung einzeln ein (z. B. <code>H</code>, <code>CH3</code>, <code>CH(CH3)2</code>).</p>
+</details>
+
+<div id="task"></div>
+</main>
+<script>
+/* ---------- Chemie-Kern ---------- */
+const norm = s => s.replace(/[₀-₉]/g, c => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).replace(/[–—−‐]/g,'-').replace(/\s+/g,'');
+
+/* Halbstrukturformel -> Graph. atoms:[{h,kids:[idx]}], bonds:[[i,j,ord]] */
+function parseCondensed(str){
+  let s = norm(str).toUpperCase().replace(/C2H5/g,'CH2CH3').replace(/C3H7/g,'?');
+  const atoms=[], bonds=[]; let p=0;
+  const fail = m => { throw new Error(m); };
+  const add = h => (atoms.push({h,kids:[]}), atoms.length-1);
+  const link = (i,j,o) => { bonds.push([i,j,o]); atoms[i].kids.push(j); };
+  function chain(){
+    let first=null, last=null, ord=1, pending=[];
+    const push = i => { if(last!==null) link(last,i,ord); else { first=i; } pending.forEach(sub=>link(i,insert(sub),1)); pending=[]; last=i; ord=1; };
+    while(p<s.length && s[p]!==')'){
+      if(s[p]==='-'){p++;continue;}
+      if(s[p]==='='){ord=2;p++;continue;}
+      if(s[p]==='('){
+        const start=++p; let depth=1;
+        while(p<s.length && depth){ if(s[p]==='(')depth++; if(s[p]===')')depth--; p++; }
+        if(depth) fail('Eine Klammer wurde nicht geschlossen.');
+        const inner=s.slice(start,p-1); const m=/^\d+/.exec(s.slice(p)); const n=m?+m[0]:1; if(m)p+=m[0].length;
+        if(n<1||n>12) fail('Die Zahl hinter der Klammer passt nicht.');
+        const bare=inner.replace(/-/g,'');
+        if(bare==='CH2'){ for(let k=0;k<n;k++) push(add(2)); }
+        else for(let k=0;k<n;k++){ if(last===null) pending.push(inner); else link(last,insert(inner),1); }
+        continue;
+      }
+      const g=/^(?:H(\d?)C(?!H)|C(?:H(\d?))?)/.exec(s.slice(p));
+      if(!g) fail('Das Zeichen „'+s[p]+'“ kann ich nicht lesen. Schreibe z. B. CH3-CH(CH3)-CH3.');
+      p+=g[0].length;
+      let h=0; if(g[1]!==undefined) h=g[1]===''?1:+g[1]; else if(g[2]!==undefined) h=g[2]===''?1:+g[2];
+      push(add(h));
+      if(atoms.length>40) fail('Das Molekül ist zu groß.');
+    }
+    if(first===null||pending.length) fail('Die Formel ist unvollständig.');
+    return first;
+  }
+  function insert(inner){
+    const save=[s,p]; s=inner; p=0; const r=chain(); if(p<s.length) fail('Klammern prüfen.'); [s,p]=save; return r;
+  }
+  if(!s) fail('Bitte gib eine Formel ein.');
+  chain(); if(p<s.length) fail('Es gibt eine Klammer zu viel.');
+  return {atoms,bonds};
+}
+const adj = g => { const a=g.atoms.map(()=>[]); g.bonds.forEach(([i,j,o])=>{a[i].push([j,o]);a[j].push([i,o]);}); return a; };
+const valence = g => { const a=adj(g); return g.atoms.map((t,i)=>t.h+a[i].reduce((x,[,o])=>x+o,0)); };
+function rooted(g,a,i,par){ return '('+g.atoms[i].h+a[i].filter(([j])=>j!==par).map(([j,o])=>(o===2?'=':'-')+rooted(g,a,j,i)).sort().join('')+')'; }
+const canon = g => { const a=adj(g); return g.atoms.map((_,i)=>rooted(g,a,i,-1)).sort()[0]; };
+const formula = g => 'C'+g.atoms.length+'H'+g.atoms.reduce((x,t)=>x+t.h,0);
+function longestPath(g){ const a=adj(g); const far=(i,par)=>a[i].reduce((b,[j])=>j===par?b:Math.max(b,1+far(j,i)),1); return Math.max(...g.atoms.map((_,i)=>far(i,-1))); }
+function molecule(str){
+  const g=parseCondensed(str); const v=valence(g);
+  const bad=v.findIndex(x=>x!==4);
+  if(bad>=0) throw new Error('Am '+(bad+1)+'. C-Atom (in Schreibreihenfolge) stimmt etwas nicht: Es hätte '+v[bad]+' statt 4 Bindungen. Prüfe die Zahl der H-Atome'+(str.includes('=')?' und die Doppelbindung.':'.'));
+  return g;
+}
+/* Substituent: "H" oder einbindiger Rest */
+function group(str){
+  if(norm(str).toUpperCase().replace(/-/g,'')==='H') return {key:'H',g:null,root:-1};
+  const g=parseCondensed(str), v=valence(g);
+  const open=v.map((x,i)=>x===3?i:-1).filter(i=>i>=0);
+  if(open.length!==1||v.some(x=>x!==3&&x!==4)) throw new Error('„'+str+'“ ist kein passender Rest mit genau einer freien Bindung. Beispiel: CH2CH3');
+  return {key:rooted(g,adj(g),open[0],-1),g,root:open[0]};
+}
+/* Alken aus vier Resten [lo,lu],[ro,ru] */
+function alkene(l,r){
+  const atoms=[{h:0,kids:[]},{h:0,kids:[]}], bonds=[[0,1,2]], roots=[];
+  [[0,l[0]],[0,l[1]],[1,r[0]],[1,r[1]]].forEach(([c,str])=>{
+    const q=group(str); if(q.key==='H'){atoms[c].h++;roots.push(-1);return;}
+    const off=atoms.length; q.g.atoms.forEach(t=>atoms.push({h:t.h,kids:[]}));
+    q.g.bonds.forEach(([i,j,o])=>bonds.push([i+off,j+off,o]));
+    bonds.push([c,q.root+off,1]); roots.push(q.root+off);
+  });
+  return {atoms,bonds,roots};
+}
+/* Vergleich der Anordnung: 'ok' | 'stereo' | 'nein' */
+function compareSlots(l,r,tl,tr){
+  const k=x=>group(x).key, s=[k(l[0]),k(l[1]),k(r[0]),k(r[1])], [a,b,c,d]=[k(tl[0]),k(tl[1]),k(tr[0]),k(tr[1])];
+  const same=(x)=>x.join('|')===s.join('|');
+  if([[a,b,c,d],[b,a,d,c],[c,d,a,b],[d,c,b,a]].some(same)) return 'ok';
+  if([[b,a,c,d],[a,b,d,c],[d,c,a,b],[c,d,b,a]].some(same)) return 'stereo';
+  return 'nein';
+}
+/* ---------- IUPAC-Namen ---------- */
+const STEMS=['meth','eth','prop','but','pent','hex','hept','oct','non','dec','undec','dodec'];
+const SUBS={methyl:{n:1},ethyl:{n:2},propyl:{n:3},isopropyl:{n:3,iso:true}};
+function parseName(str){
+  let s=norm(str).toLowerCase().replace(/iso-propyl/g,'isopropyl').replace(/\(1-methylethyl\)|\(?propan-2-yl\)?/g,'isopropyl').replace(/äthyl/g,'ethyl');
+  let stereo=null; const st=/^(?:\((\d*)([ez])\)|(\d*)([ez])(?=-))-?/.exec(s);
+  let stLoc=0; if(st){stereo=(st[2]||st[4]).toUpperCase();stLoc=+(st[1]||st[3]||0);s=s.slice(st[0].length);}
+  s=s.replace(/^n-/,'');
+  const subs=[], blocks=[]; let m, countOk=true;
+  while((m=/^-?(\d+(?:,\d+)*)-(di|tri|tetra)?(isopropyl|methyl|ethyl|propyl)-?/.exec(s))){
+    const locs=m[1].split(',').map(Number); const mult={di:2,tri:3,tetra:4}[m[2]]||1;
+    if(locs.length!==mult) countOk=false;
+    locs.forEach(l=>subs.push({loc:l,name:m[3]})); blocks.push(m[3]); s=s.slice(m[0].length);
+  }
+  const S='('+[...STEMS].reverse().join('|')+')'; let stem, db=0;
+  if((m=new RegExp('^'+S+'an$').exec(s))) stem=m[1];
+  else if((m=new RegExp('^'+S+'-?(\\d+)-?en$').exec(s))) {stem=m[1];db=+m[2];}
+  else if((m=new RegExp('^-?(\\d+)-'+S+'en$').exec(s))) {stem=m[2];db=+m[1];}
+  else if((m=new RegExp('^'+S+'en(?:-(\\d+))?$').exec(s))) {stem=m[1];db=m[2]?+m[2]:-1;}
+  else return null;
+  if(stLoc&&db>0&&stLoc!==db) return null;
+  const orderOk=blocks.every((b,i)=>i===0||blocks[i-1]<b);
+  return {stereo,subs,n:STEMS.indexOf(stem)+1,db,countOk,orderOk};
+}
+function nameGraph(q){
+  const atoms=[], bonds=[]; const add=()=>(atoms.push({h:0,kids:[]}),atoms.length-1);
+  for(let i=0;i<q.n;i++){add(); if(i) bonds.push([i-1,i,q.db===i?2:1]);}
+  if(q.db>=q.n) return null;
+  for(const {loc,name} of q.subs){
+    if(loc<1||loc>q.n) return null;
+    if(name==='isopropyl'){const a=add(),b=add(),c=add();bonds.push([loc-1,a,1],[a,b,1],[a,c,1]);}
+    else { let prev=loc-1; for(let k=0;k<SUBS[name].n;k++){const a=add();bonds.push([prev,a,1]);prev=a;} }
+  }
+  const g={atoms,bonds}; const v=valence(g); if(v.some(x=>x>4)) return null;
+  atoms.forEach((t,i)=>t.h=4-v[i]); return g;
+}
+const subKey = q => q.subs.map(x=>x.loc+x.name).sort().join();
+/* -> {pts:0|1|2, msg} */
+function gradeName(input,target){
+  const t=parseName(target), q=parseName(input), tg=nameGraph(t);
+  if(!q) return {pts:0,msg:/^(cis|trans)/i.test(input.trim())?'Verwende (E) bzw. (Z) statt cis/trans.':'So kann ich den Namen nicht lesen. Aufbau: (E)-Positionen-Seitenketten + Stamm, z. B. 2,3-Dimethylpent-2-en.'};
+  if(q.db===-1) return {pts:0,msg:'Die Position der Doppelbindung fehlt (z. B. …-2-en).'};
+  const same = q.n===t.n && q.db===t.db && subKey(q)===subKey(t);
+  if(same){
+    if(t.stereo && !q.stereo) return {pts:1,msg:'Stamm und Seitenketten stimmen. Es fehlt die Angabe (E) oder (Z).'};
+    if(t.stereo && q.stereo!==t.stereo) return {pts:1,msg:'Stamm und Seitenketten stimmen. Prüfe E/Z: Bestimme an jedem C der Doppelbindung den ranghöheren Rest.'};
+    if(!t.stereo && q.stereo) return {pts:1,msg:'Fast: Hier gibt es keine E/Z-Isomerie, weil ein C der Doppelbindung zwei gleiche Reste trägt.'};
+    if(!q.countOk) return {pts:1,msg:'Die Positionen stimmen, aber di/tri passt nicht zur Anzahl der Zahlen.'};
+    if(!q.orderOk) return {pts:1,msg:'Richtiges Molekül. Gleiche Seitenketten fasst man mit di/tri zusammen, verschiedene ordnet man alphabetisch.'};
+    return {pts:2,msg:'Richtig!'};
+  }
+  const g=nameGraph(q);
+  if(!g) return {pts:0,msg:'Ein solches Molekül gibt es nicht: Eine Positionszahl passt nicht oder ein C-Atom hätte mehr als 4 Bindungen.'};
+  if(canon(g)===canon(tg)) return {pts:0,msg:'Die Atome sind richtig verknüpft, aber so heißt das nicht nach IUPAC. Prüfe die längste Kette'+(t.db?' mit der Doppelbindung':'')+' und nummeriere von der richtigen Seite.'};
+  if(formula(g)!==formula(tg)) return {pts:0,msg:'Dein Name beschreibt '+formula(g)+'. Zähle die C-Atome der Zeichnung nach'+(t.db?' und achte auf die Doppelbindung.':'.')};
+  if(q.n!==t.n) return {pts:0,msg:'Prüfe die längste Kette'+(t.db?', die die Doppelbindung enthält':' – sie muss nicht waagerecht verlaufen')+'.'};
+  return {pts:0,msg:'Die Summenformel passt. Prüfe die Positionen der Seitenketten'+(t.db?' und der Doppelbindung.':'.')};
+}
+
+const SETS=[
+{b:{A:{name:'2,2,3-Trimethylbutan',f:'CH3-C(CH3)2-CH(CH3)-CH3'},
+    B:{name:'n-Heptan',f:'CH3-CH2-CH2-CH2-CH2-CH2-CH3'},
+    C:{name:'3-Ethyl-2-methylpentan',f:'CH3-CH(CH3)-CH(CH2CH3)-CH2-CH3'},
+    D:{name:'(E)-3,4-Dimethylpent-2-en',l:['CH(CH3)2','CH3'],r:['H','CH3']}},
+ c:{E:{name:'(Z)-3,4-Dimethylpent-2-en',l:['CH(CH3)2','CH3'],r:['CH3','H']},
+    F:{name:'3-Ethylpentan',chain:['CH3','CH2','CH','CH2','CH3'],br:{2:'CH2CH3'}},
+    G:{name:'3-Methylhex-1-en',l:['H','H'],r:['CH(CH3)CH2CH2CH3','H']}}},
+{b:{A:{name:'2,2,4-Trimethylhexan',f:'CH3-C(CH3)2-CH2-CH(CH3)-CH2-CH3'},
+    B:{name:'n-Nonan',f:'CH3-CH2-CH2-CH2-CH2-CH2-CH2-CH2-CH3'},
+    C:{name:'3-Ethyl-2-methylheptan',f:'CH3-CH(CH3)-CH(CH2CH3)-CH2-CH2-CH2-CH3'},
+    D:{name:'(Z)-2,3-Dimethylhept-3-en',l:['CH(CH3)2','CH3'],r:['CH2CH2CH3','H']}},
+ c:{E:{name:'(E)-2,3-Dimethylhept-3-en',l:['CH(CH3)2','CH3'],r:['H','CH2CH2CH3']},
+    F:{name:'4-Ethylheptan',chain:['CH3','CH2','CH2','CH','CH2','CH2','CH3'],br:{3:'CH2CH3'}},
+    G:{name:'3-Methyloct-1-en',l:['H','H'],r:['CH(CH3)CH2CH2CH2CH2CH3','H']}}},
+{b:{A:{name:'2,3,4-Trimethylpentan',f:'CH3-CH(CH3)-CH(CH3)-CH(CH3)-CH3'},
+    B:{name:'2-Methylheptan',f:'CH3-CH(CH3)-CH2-CH2-CH2-CH2-CH3'},
+    C:{name:'4-Ethyl-2-methylhexan',f:'CH3-CH(CH3)-CH2-CH(CH2CH3)-CH2-CH3'},
+    D:{name:'(E)-3,4-Dimethylhex-2-en',l:['CH(CH3)CH2CH3','CH3'],r:['H','CH3']}},
+ c:{E:{name:'(Z)-3,4-Dimethylhex-2-en',l:['CH(CH3)CH2CH3','CH3'],r:['CH3','H']},
+    F:{name:'3-Ethyl-2-methylpentan',chain:['CH3','CH2','CH','CH2','CH3'],br:{2:'CH(CH3)2'}},
+    G:{name:'4-Methylhept-1-en',l:['H','H'],r:['CH2CH(CH3)CH2CH2CH3','H']}}},
+{b:{A:{name:'2,2,4,4-Tetramethylpentan',f:'CH3-C(CH3)2-CH2-C(CH3)2-CH3'},
+    B:{name:'n-Hexan',f:'CH3-CH2-CH2-CH2-CH2-CH3'},
+    C:{name:'3-Ethyl-4-methylhexan',f:'CH3-CH2-CH(CH2CH3)-CH(CH3)-CH2-CH3'},
+    D:{name:'(E)-4-Ethylhept-3-en',l:['CH2CH2CH3','CH2CH3'],r:['H','CH2CH3']}},
+ c:{E:{name:'(Z)-4-Ethylhept-3-en',l:['CH2CH2CH3','CH2CH3'],r:['CH2CH3','H']},
+    F:{name:'3-Ethylheptan',chain:['CH3','CH2','CH','CH2','CH2','CH2','CH3'],br:{2:'CH2CH3'}},
+    G:{name:'4-Methyloct-1-en',l:['H','H'],r:['CH2CH(CH3)CH2CH2CH2CH3','H']}}},
+{b:{A:{name:'2,2,3-Trimethylpentan',f:'CH3-C(CH3)2-CH(CH3)-CH2-CH3'},
+    B:{name:'2,2-Dimethylpentan',f:'CH3-C(CH3)2-CH2-CH2-CH3'},
+    C:{name:'3-Ethyl-3-methylpentan',f:'CH3-CH2-C(CH3)(CH2CH3)-CH2-CH3'},
+    D:{name:'(Z)-3-Methylhept-3-en',l:['CH2CH3','CH3'],r:['CH2CH2CH3','H']}},
+ c:{E:{name:'(E)-3-Methylhept-3-en',l:['CH2CH3','CH3'],r:['H','CH2CH2CH3']},
+    F:{name:'3-Methylheptan',chain:['CH3','CH2','CH2','CH2','CH','CH3'],br:{4:'CH2CH3'}},
+    G:{name:'3,4-Dimethylhex-1-en',l:['H','H'],r:['CH(CH3)CH(CH3)CH2CH3','H']}}}
+];
+/* gezeichnete Kette mit Seitenketten -> Graph */
+function chainGraph(m){
+  let s=''; m.chain.forEach((a,i)=>{s+=(i?'-':'')+a+(m.br[i]?'('+m.br[i]+')':'');});
+  return molecule(s);
+}
+const molGraph = m => m.f?molecule(m.f): m.chain?chainGraph(m): alkene(m.l,m.r);
+
+/* ---------- Zeichnen ---------- */
+const HTMLsub = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');
+function layout(m){
+  const P=[], L=[];               // Atome {x,y,t,h}, Bindungen [i,j,ord]
+  const add=(x,y,t,h)=>(P.push({x,y,t,h}),P.length-1);
+  if(m.chain){
+    m.chain.forEach((a,i)=>{const h=+(a[2]||(a.length>1?1:0)); add(i*52,i%2?0:28,'C',h); if(i)L.push([i-1,i,1]);});
+    for(const [k,str] of Object.entries(m.br)){
+      const q=group(str), i=+k, d=i%2?-1:1, x=P[i].x;
+      const at=(n,px,py)=>add(px,py,'C',q.g.atoms[n].h);
+      const r=at(q.root,x,P[i].y+d*52); L.push([i,r,1]);
+      const kids=q.g.atoms[q.root].kids;
+      kids.forEach((n,j)=>{const c=at(n,x+(kids.length>1&&j===0?-48:48),P[r].y+d*30); L.push([r,c,1]);});
+    }
+    return {P,L};
+  }
+  add(0,0,'C',0); add(56,0,'C',0); L.push([0,1,2]);
+  [[0,m.l[0],-1,-1],[0,m.l[1],-1,1],[1,m.r[0],1,-1],[1,m.r[1],1,1]].forEach(([c,str,sx,sy])=>{
+    const x=P[c].x+sx*34, y=sy*46, q=group(str);
+    if(q.key==='H'){L.push([c,add(x,y,'H',0),1]);return;}
+    (function walk(n,k,px,py,parent){
+      const t=q.g.atoms[n], me=add(px,py,'C',t.h); L.push([parent,me,1]);
+      const kids=t.kids; if(!kids.length)return;
+      walk(kids[kids.length-1],k+1,px+sx*50,py+((k+1)%2?-sy:sy)*30,me);
+      kids.slice(0,-1).forEach(b=>L.push([me,add(px,py+(k%2?-sy:sy)*48,'C',q.g.atoms[b].h),1]));
+    })(q.root,0,x,y,c);
+  });
+  return {P,L};
+}
+function draw(m){
+  const {P,L}=layout(m);
+  P.forEach((a,i)=>{
+    const nb=L.filter(b=>b[0]===i||b[1]===i).map(b=>P[b[0]===i?b[1]:b[0]]);
+    a.rev=a.h>0&&nb.length===1&&nb[0].x-a.x>10;
+    const w=a.h===0?0:a.h===1?12:19;
+    a.box=[a.x-7-(a.rev?w:0), a.y-9, a.x+7+(a.rev?0:w), a.y+(a.h>1?12:9)];
+  });
+  const clip=(a,b)=>{ // Anteil der Strecke a->b, der im Kästchen von a liegt
+    const dx=b.x-a.x,dy=b.y-a.y; let t=1;
+    if(dx>0)t=Math.min(t,(a.box[2]+2-a.x)/dx); if(dx<0)t=Math.min(t,(a.box[0]-2-a.x)/dx);
+    if(dy>0)t=Math.min(t,(a.box[3]+2-a.y)/dy); if(dy<0)t=Math.min(t,(a.box[1]-2-a.y)/dy);
+    return t;
+  };
+  let out='';
+  for(const [i,j,o] of L){
+    const a=P[i],b=P[j],s=clip(a,b),e=1-clip(b,a),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+    for(const off of o===2?[-3.5,3.5]:[0]){
+      const ox=-dy/len*off, oy=dx/len*off;
+      out+=`<line x1="${a.x+dx*s+ox}" y1="${a.y+dy*s+oy}" x2="${a.x+dx*e+ox}" y2="${a.y+dy*e+oy}"/>`;
+    }
+  }
+  const sub=n=>n>1?`<tspan font-size="12" dy="4">${n}</tspan>`:'';
+  for(const a of P){
+    let inner=a.t, x=a.x-6, anchor='start';
+    if(a.h){ if(a.rev){inner='H'+sub(a.h)+(a.h>1?'<tspan dy="-4">C</tspan>':'C');x=a.x+6;anchor='end';} else inner='C'+(a.h>1?'H'+sub(a.h):'H'); }
+    out+=`<text x="${x}" y="${a.y+6}" text-anchor="${anchor}">${inner}</text>`;
+  }
+  const x0=Math.min(...P.map(a=>a.box[0]))-6,y0=Math.min(...P.map(a=>a.box[1]))-6,x1=Math.max(...P.map(a=>a.box[2]))+6,y1=Math.max(...P.map(a=>a.box[3]))+6;
+  return `<svg viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" width="${x1-x0}" style="max-width:100%;height:auto" role="img" aria-label="Strukturzeichnung">${out}</svg>`;
+}
+/* ---------- Seite ---------- */
+const KEY='isomerieTrainer1';
+let store={set:0,sets:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.sets)store=s;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+const state=()=>store.sets[store.set]||(store.sets[store.set]={in:{},fb:{}});
+const $=id=>document.getElementById(id);
+function bar(){
+  $('bar').innerHTML=SETS.map((_,i)=>`<button data-set="${i}" aria-pressed="${i===store.set}">Satz ${i+1}</button>`).join('');
+}
+const inp=(id,label,ph)=>`<input type="text" data-in="${id}" aria-label="${label}" placeholder="${ph||''}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${(state().in[id]||'').replace(/"/g,'&quot;')}">`;
+const buttons=k=>`<div class="row"><button class="pri" data-check="${k}">Prüfen</button><button data-sol="${k}">Lösung zeigen</button></div><div class="fb" id="fb${k}" role="status"></div>`;
+function render(){
+  const S=SETS[store.set], s=state();
+  bar();
+  let h='';
+  h+=`<section><h2>a) Stelle die Moleküle in der Halbstrukturformel dar</h2>`;
+  for(const [k,m] of Object.entries(S.b)){
+    h+=`<div class="item"><h3>(${k}) ${m.name}</h3>`;
+    if(m.f) h+=inp(k,'Halbstrukturformel für '+m.name,'z. B. CH3-CH(…)-…')+`<div class="pre" id="pre${k}">${HTMLsub(s.in[k]||'')}</div>`;
+    else h+=`<p class="mut">Trage an jede Bindung den passenden Rest ein. Achte auf die Anordnung.</p><div class="ene">
+      <svg viewBox="0 0 110 100" aria-hidden="true"><text x="27" y="56">C</text><text x="71" y="56">C</text><line x1="43" y1="46" x2="68" y2="46"/><line x1="43" y1="54" x2="68" y2="54"/><line x1="4" y1="20" x2="25" y2="42"/><line x1="4" y1="80" x2="25" y2="59"/><line x1="106" y1="20" x2="85" y2="42"/><line x1="106" y1="80" x2="85" y2="59"/></svg>
+      ${inp('D0','Rest links oben','links oben')}${inp('D1','Rest links unten','links unten')}${inp('D2','Rest rechts oben','rechts oben')}${inp('D3','Rest rechts unten','rechts unten')}</div>`;
+    h+=buttons(k)+`</div>`;
+  }
+  h+=`</section><section><h2>b) Benenne die Moleküle nach IUPAC</h2>`;
+  for(const [k,m] of Object.entries(S.c)) h+=`<div class="item"><h3>(${k})</h3><div class="fig">${draw(m)}</div>${inp(k,'Name von Molekül '+k,'IUPAC-Name')}${buttons(k)}</div>`;
+  h+=`</section><div class="row" style="margin-top:16px"><button id="reset">Diesen Satz zurücksetzen</button></div>`;
+  $('task').innerHTML=h;
+  for(const k in s.fb) show(k,s.fb[k][0],s.fb[k][1].replace(/ ?<b>\d\/\d BE<\/b>| \(Lösung schon angesehen[^)]*\)/g,'')); // alte Speicherstände ohne Punkte zeigen
+}
+function show(k,cls,msg){const e=$('fb'+k); if(e){e.className='fb '+cls; e.innerHTML=msg;}}
+function result(k,cls,msg){
+  state().fb[k]=[cls,msg]; show(k,cls,msg); save();
+}
+function check(k){
+  const S=SETS[store.set], s=state(), val=id=>(s.in[id]||'').trim();
+  const m=S.b[k]||S.c[k];
+  if(S.c[k]){
+    if(!val(k)) return show(k,'no','Bitte gib einen Namen ein.');
+    const r=gradeName(val(k),m.name); return result(k,['no','mid','ok'][r.pts],r.msg);
+  }
+  try{
+    if(m.f){
+      const g=molecule(val(k)), t=molecule(m.f);
+      if(canon(g)===canon(t)) return result(k,'ok','Richtig!');
+      return result(k,'no',formula(g)!==formula(t)?`Deine Formel hat ${formula(g).replace(/(\d+)/g,'<sub>$1</sub>')}. Zähle die C-Atome nach, die der Name verlangt.`:`Die Summenformel passt, die Verknüpfung nicht. Deine längste Kette hat ${longestPath(g)} C-Atome. Prüfe Stamm und Positionen.`);
+    }
+    const v=[0,1,2,3].map(i=>val('D'+i));
+    if(v.some(x=>!x)) return show(k,'no','Bitte fülle alle vier Felder aus (auch H).');
+    const c=compareSlots([v[0],v[1]],[v[2],v[3]],m.l,m.r);
+    result(k,c==='ok'?'ok':c==='stereo'?'mid':'no',c==='ok'?'Richtig!':c==='stereo'?'Die Reste stimmen, aber das ist das andere Stereoisomer. Prüfe E/Z.':'Die Reste passen noch nicht. Welche zwei Reste hängen an welchem C der Doppelbindung?');
+  }catch(e){show(k,'no',e.message.replace(/</g,'&lt;'));}
+}
+function solution(k){
+  const S=SETS[store.set], s=state(); let t;
+  if(S.c[k]) t='<b>'+S.c[k].name+'</b>';
+  else if(S.b[k].f) t=HTMLsub(S.b[k].f);
+  else t=`<div class="fig">${draw(S.b[k])}</div>Gleichwertig: gespiegelt oder umgedreht.`;
+  s.fb[k]=['sol','Lösung: '+t]; show(k,...s.fb[k]); save();
+}
+let resetArmed=false;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return; const s=state(), d=b.dataset;
+  if(d.set!==undefined){store.set=+d.set;save();render();}
+  else if(d.check) check(d.check);
+  else if(d.sol) solution(d.sol);
+  else if(b.id==='reset'){
+    if(!resetArmed){resetArmed=true;b.textContent='Wirklich löschen? Nochmal klicken';setTimeout(()=>{resetArmed=false;b.textContent='Diesen Satz zurücksetzen';},4000);return;}
+    resetArmed=false; delete store.sets[store.set]; save(); render(); scrollTo(0,0);
+  }
+});
+document.addEventListener('input',e=>{
+  const t=e.target, s=state();
+  if(t.dataset.in){s.in[t.dataset.in]=t.value; const p=$('pre'+t.dataset.in); if(p)p.innerHTML=HTMLsub(t.value); save();}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.target.type!=='text')return;
+  const id=e.target.dataset.in; check(id[0]==='D'&&id.length===2?'D':id);
+});
+render();
+</script>
+</body>
+</html>
